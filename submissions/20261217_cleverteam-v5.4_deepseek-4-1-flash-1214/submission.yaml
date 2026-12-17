@@ -1,0 +1,19 @@
+schema_version: 1
+
+submission_id: "20261217_cleverteam-v5.4_deepseek-4-1-flash-1214"
+submitter:
+  name: "Ognjen Vukovic (CleverTeam)"
+  contact: "clever@clever-science.com"
+  affiliation: "CleverScience, Dubai"
+
+system:
+  agent: "CleverTeam v5.4"
+  description_url: "README.md"
+  is_os_model: true
+  is_os_scaffold: false
+  model: "DeepSeek V4.1 Flash (1214)"
+  provider: "DeepSeek"
+  type: "multi-agent"
+
+eval:
+  programbench_version: "1.2.5"
