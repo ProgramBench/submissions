@@ -203,11 +203,11 @@ def compile_leaderboard(registry: Path, website: Path, ignore_path: Path, skip_p
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--registry", type=Path, default=root / "submissions", help="Directory of <id>/ entries.")
-    parser.add_argument("--ignore", type=Path, default=root / "ignored_tests.json", help="{iid: [test]} ignore map.")
-    parser.add_argument("--skip", type=Path, default=root / ".compile_skip",
+    parser.add_argument("-r", "--registry", type=Path, default=root / "submissions", help="Directory of <id>/ entries.")
+    parser.add_argument("-i", "--ignore", type=Path, default=root / "ignored_tests.json", help="{iid: [test]} ignore map.")
+    parser.add_argument("-s", "--skip", type=Path, default=root / ".compile_skip",
                         help="Local-only list of submission ids to leave untouched (not refreshed).")
-    parser.add_argument("--website", type=Path, required=True, help="Website repo root (writes under its data/).")
+    parser.add_argument("-w", "--website", type=Path, required=True, help="Website repo root (writes under its data/).")
     args = parser.parse_args()
     if not args.website.is_dir():
         parser.error(f"--website {args.website} does not exist (typo?)")
