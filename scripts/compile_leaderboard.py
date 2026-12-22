@@ -5,7 +5,8 @@ Each registered submission lives in ``submissions/<id>/`` and is self-contained:
 
     submissions/<id>/
       pointer.yaml        # fork URL + pinned commit SHA
-      submission.yaml     # manifest (model, provider, agent, release_date) — no scores stored
+      submission.yaml     # manifest (model, provider, agent, release_date) — no scores stored;
+                          #   optional eval.cost_is_estimate / eval.has_traces (false = no trajectories)
       _stats/score.json   # {instance_id: {test_name: passed_bool}}  (per-test pass/fail)
       _stats/cost.json    # {instance_id: cost}   (optional)
       _stats/calls.json   # {instance_id: calls}  (optional)
@@ -180,6 +181,8 @@ def compile_leaderboard(registry: Path, website: Path, ignore_path: Path, skip_p
         )
         if manifest.get("eval", {}).get("cost_is_estimate"):
             entries[-1]["cost_is_estimate"] = True
+        if manifest.get("eval", {}).get("has_traces") is False:
+            entries[-1]["has_traces"] = False  # published without trajectories: no trace links
         if release_date := _release_date(manifest_path):
             entries[-1]["release_date"] = release_date
         out_dir = data_dir / "details" / entry_dir.name

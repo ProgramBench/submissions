@@ -1,0 +1,22 @@
+schema_version: 1
+
+submission_id: "20261118_mini-swe-agent_gpt-6.2-astra-max"
+submitter:
+  name: "ProgramBench"
+  contact: "@programbench"
+  affiliation: "Meta"
+
+system:
+  agent: "mini-SWE-agent"
+  is_os_model: false
+  is_os_scaffold: true
+  model: "GPT 6.2 Astra (max)"
+  release_date: "2026-11-17"
+  provider: "OpenAI"
+  type: "single-agent"
+
+eval:
+  # One attempt per task. Cost is estimated from token counts at list prices
+  # (input $8/M, output $40/M, cache write $10/M, cache read $0.4/M; above 272,000 input tokens per call: output $60/M, cache write $20/M, cache read $0.8/M).
+  cost_is_estimate: true
+  has_traces: false   # trajectories are not published

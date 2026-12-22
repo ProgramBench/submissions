@@ -1,0 +1,22 @@
+schema_version: 1
+
+submission_id: "20261203_mini-swe-agent_muse-ember-1.1-max"
+submitter:
+  name: "ProgramBench"
+  contact: "@programbench"
+  affiliation: "Meta"
+
+system:
+  agent: "mini-SWE-agent"
+  is_os_model: false
+  is_os_scaffold: true
+  model: "Muse Ember 1.1 (max)"
+  release_date: "2026-12-08"
+  provider: "Meta"
+  type: "single-agent"
+
+eval:
+  # One attempt per task. Cost is estimated from token counts at list prices
+  # (input $0.07/M, output $0.35/M, cache write $0.07/M, cache read $0.002/M).
+  cost_is_estimate: true
+  has_traces: false   # trajectories are not published

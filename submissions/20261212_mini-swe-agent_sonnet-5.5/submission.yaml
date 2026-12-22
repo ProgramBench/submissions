@@ -1,0 +1,22 @@
+schema_version: 1
+
+submission_id: "20261212_mini-swe-agent_sonnet-5.5"
+submitter:
+  name: "ProgramBench"
+  contact: "@programbench"
+  affiliation: "Meta"
+
+system:
+  agent: "mini-SWE-agent"
+  is_os_model: false
+  is_os_scaffold: true
+  model: "Claude Sonnet 5.5"
+  release_date: "2026-09-28"
+  provider: "Anthropic"
+  type: "single-agent"
+
+eval:
+  # One attempt per task. Cost is estimated from token counts at list prices
+  # (input $2/M, output $10/M, cache write $2.5/M, cache read $0.1/M).
+  cost_is_estimate: true
+  has_traces: false   # trajectories are not published

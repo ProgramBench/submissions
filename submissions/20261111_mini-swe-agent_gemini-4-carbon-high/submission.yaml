@@ -1,0 +1,22 @@
+schema_version: 1
+
+submission_id: "20261111_mini-swe-agent_gemini-4-carbon-high"
+submitter:
+  name: "ProgramBench"
+  contact: "@programbench"
+  affiliation: "Meta"
+
+system:
+  agent: "mini-SWE-agent"
+  is_os_model: false
+  is_os_scaffold: true
+  model: "Gemini 4 Carbon (high)"
+  release_date: "2026-10-28"
+  provider: "Google"
+  type: "single-agent"
+
+eval:
+  # One attempt per task. Cost is estimated from token counts at list prices
+  # (input $4/M, output $20/M, cache write $4/M, cache read $0.2/M).
+  cost_is_estimate: true
+  has_traces: false   # trajectories are not published

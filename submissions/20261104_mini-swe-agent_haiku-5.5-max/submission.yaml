@@ -1,0 +1,22 @@
+schema_version: 1
+
+submission_id: "20261104_mini-swe-agent_haiku-5.5-max"
+submitter:
+  name: "ProgramBench"
+  contact: "@programbench"
+  affiliation: "Meta"
+
+system:
+  agent: "mini-SWE-agent"
+  is_os_model: false
+  is_os_scaffold: true
+  model: "Claude Haiku 5.5 (max)"
+  release_date: "2026-10-07"
+  provider: "Anthropic"
+  type: "single-agent"
+
+eval:
+  # One attempt per task. Cost is estimated from token counts at list prices
+  # (input $0.1/M, output $0.5/M, cache write $0.125/M, cache read $0.01/M; above 100,000 input tokens per call: output $2.5/M, cache write $0.625/M, cache read $0.05/M).
+  cost_is_estimate: true
+  has_traces: false   # trajectories are not published
