@@ -149,7 +149,7 @@ def compile_leaderboard(registry: Path, website: Path, ignore_path: Path, skip_p
                 if release_date := _release_date(entry_dir / "submission.yaml"):
                     row["release_date"] = release_date
                 entries.append(row)
-                print(f"preserve {entry_dir.name}: kept existing leaderboard row + details (.compile_skip)")
+                print(f"preserve {entry_dir.name}")
             else:
                 print(f"skip {entry_dir.name}: in .compile_skip but no existing row to preserve")
             continue
@@ -209,6 +209,8 @@ def main() -> None:
                         help="Local-only list of submission ids to leave untouched (not refreshed).")
     parser.add_argument("--website", type=Path, required=True, help="Website repo root (writes under its data/).")
     args = parser.parse_args()
+    if not args.website.is_dir():
+        parser.error(f"--website {args.website} does not exist (typo?)")
     compile_leaderboard(args.registry, args.website, args.ignore, args.skip)
 
 
